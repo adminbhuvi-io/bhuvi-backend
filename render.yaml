@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bhuvi-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bhuvi-db
+          property: connectionString
+
+databases:
+  - name: bhuvi-db
+    databaseName: bhuvi_db
+    user: bhuvi_user
